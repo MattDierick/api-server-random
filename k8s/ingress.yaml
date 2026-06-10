@@ -1,0 +1,27 @@
+# Optional NGINX Ingress — access via http://demo-api.local/docs
+#
+# Prerequisites:
+#   minikube addons enable ingress
+#   echo "$(minikube ip)  demo-api.local" | sudo tee -a /etc/hosts
+#
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-api-ingress
+  labels:
+    app: demo-api
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: demo-api.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: demo-api-svc
+                port:
+                  number: 80
