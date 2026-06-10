@@ -5,12 +5,13 @@ metadata:
   labels:
     app: demo-api
 spec:
-  type: NodePort
+  # ClusterIP is correct when traffic enters via Ingress.
+  # Change back to NodePort if you need direct minikube access without Ingress.
+  type: ClusterIP
   selector:
     app: demo-api
   ports:
     - name: http
       protocol: TCP
-      port: 80          # ClusterIP port (internal)
+      port: 80          # ClusterIP port (what the Ingress backend points to)
       targetPort: 8000  # FastAPI container port
-      nodePort: 30080   # Fixed port on the minikube node VM
